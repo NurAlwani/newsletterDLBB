@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form + PDF</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+    iframe { width: 100%; border: none; }
+    #pdf { display: none; height: 600px; }
+  </style>
+</head>
+<body>
+
+  <h2 style="text-align:center">Fill the Form</h2>
+
+  <!-- Google Form Embed -->
+  <iframe id="gform"
+    src="https://docs.google.com/forms/d/e/1FAIpQLSfjNNH2bQ6ozhHgoO2p0zDBdHtySVbeRZEye71zutzRunJRrw/viewform?embedded=true"
+    height="800">
+  </iframe>
+
+  <!-- PDF Embed -->
+  <iframe id="pdf"
+    src="https://drive.google.com/file/d/1hXKlcPSExhh95eZNpwZv3TjCafS_ar2r/preview">
+  </iframe>
+
+  <script>
+    // Detect when Google Form redirects after submission
+    const formFrame = document.getElementById("gform");
+    formFrame.onload = () => {
+      if (formFrame.src.includes("formResponse")) {
+        document.getElementById("pdf").style.display = "block";
+        formFrame.style.display = "none";
+      }
+    };
+  </script>
+
+</body>
+</html>
